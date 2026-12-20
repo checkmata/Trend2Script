@@ -11,8 +11,8 @@ import urllib.request
 import boto3
 
 ENDPOINT = os.environ.get("AWS_ENDPOINT_URL")
-BUCKET = os.environ["BUCKET"]
-QUEUE_URL = os.environ["SNAPSHOT_QUEUE_URL"]
+BUCKET = os.environ.get("BUCKET")
+QUEUE_URL = os.environ.get("SNAPSHOT_QUEUE_URL")
 REGIONS = os.environ.get("REGIONS", "US").split(",")
 MAX_SHORT_SECONDS = int(os.environ.get("MAX_SHORT_SECONDS", "180"))
 API_KEY_PARAM = os.environ.get("API_KEY_PARAM", "/shorts-trend/youtube-api-key")
@@ -22,14 +22,13 @@ def client(name):
     return boto3.client(name, endpoint_url=ENDPOINT) if ENDPOINT else boto3.client(name)
 
 
-s3, sqs, ssm = client("s3"), client("sqs"), client("ssm")
 _api_key = None
 
 
 def get_api_key():
     global _api_key
     if _api_key is None:
-        _api_key = ssm.get_parameter(Name=API_KEY_PARAM, WithDecryption=True)["Parameter"]["Value"]
+        _api_key = client("ssm").get_parameter(Name=API_KEY_PARAM, WithDecryption=True)["Parameter"]["Value"]
     return _api_key
 
 
@@ -64,6 +63,8 @@ def fetch_region(region, key):
             "title": it["snippet"]["title"],
             "channel": it["snippet"]["channelTitle"],
             "views": int(it["statistics"].get("viewCount", 0)),
+            "likes": int(it["statistics"].get("likeCount", 0)),
+            "comments": int(it["statistics"].get("commentCount", 0)),
             "duration_s": secs,
             "url": f"https://www.youtube.com/shorts/{it['id']}",
         })
@@ -87,6 +88,7 @@ def mock_region(region, seed):
 
 
 def handler(event, context):
+    s3, sqs = client("s3"), client("sqs")
     key = get_api_key()
     ts = int(time.time())
     items = []

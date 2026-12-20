@@ -1,0 +1,10 @@
+.venv*/
+.trend-env/
+*.log
+.env
+__pycache__/
+data/
+.build/
+*.zip
+exchange/
+.streamlit/

@@ -1,0 +1,50 @@
+{
+  "id": "demo-MA-tea",
+  "title": "The kitchen sound quiz",
+  "explanation": "Moroccan mint tea by ear gained 30 places in MA. Views changed by 100.0% and engagement reached 8.0%. Score 96/100.",
+  "audience": "Young Moroccans and diaspora who enjoy food stories",
+  "language": "English",
+  "duration": 30,
+  "concept": "Reveal mint tea through sound before showing the tray.",
+  "angles": [
+    "Guess the ingredient in three sounds",
+    "Interview a grandparent about serving guests",
+    "Compare two family tea trays in split screen"
+  ],
+  "hook": "Can you name this Moroccan ritual with your eyes closed?",
+  "narration": "Can you name this Moroccan ritual with your eyes closed? First, fresh mint brushes the glass. Then comes the little click of a silver lid. Here is the giveaway. Listen to the bubbles as the stream hits the glass. It is Moroccan mint tea. And that extra chair at the table is for you. What sound means home to you?",
+  "storyboard": [
+    {
+      "start": 0,
+      "end": 4,
+      "visual": "Extreme close-up of a glass rim in shadow",
+      "prompt": "Vertical 9:16 documentary still, warm window light, natural textures, no logos. Extreme close-up of a glass rim in shadow"
+    },
+    {
+      "start": 4,
+      "end": 11,
+      "visual": "Fingers separating fresh mint leaves",
+      "prompt": "Vertical 9:16 documentary still, warm window light, natural textures, no logos. Fingers separating fresh mint leaves"
+    },
+    {
+      "start": 11,
+      "end": 21,
+      "visual": "Silver teapot lid closing, cut to bubbles forming",
+      "prompt": "Vertical 9:16 documentary still, warm window light, natural textures, no logos. Silver teapot lid closing, cut to bubbles forming"
+    },
+    {
+      "start": 21,
+      "end": 30,
+      "visual": "Wide reveal of a Moroccan tea tray and an extra chair",
+      "prompt": "Vertical 9:16 documentary still, warm window light, natural textures, no logos. Wide reveal of a Moroccan tea tray and an extra chair"
+    }
+  ],
+  "editing": "Cut on each sound. Keep the tray hidden until second 21. Duck music under the pour.",
+  "caption": "Can you recognize Morocco by sound? What sound means home to you?",
+  "hashtags": [
+    "#Morocco",
+    "#MintTea",
+    "#SoundQuiz"
+  ],
+  "cta": "What sound means home to you?"
+}
